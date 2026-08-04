@@ -33,8 +33,8 @@ export function WhatsAppButton() {
       href={`https://wa.me/${WHATSAPP.phone}`}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Chat with LuxLayer on WhatsApp"
-      className="whatsapp-pulse fixed bottom-6 right-6 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] shadow-lg transition-all duration-500 hover:scale-105 hover:bg-[#20bd5a] md:bottom-8 md:right-8"
+      aria-label="Chat with Lux Layer on WhatsApp"
+      className="whatsapp-pulse fixed bottom-6 right-6 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] transition-opacity duration-500 hover:opacity-90 md:bottom-8 md:right-8"
       style={{ animation: "whatsapp-pulse 2.5s ease-in-out infinite" }}
     >
       <WhatsAppIcon />

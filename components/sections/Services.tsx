@@ -1,106 +1,91 @@
 "use client";
 
-import {
-  Armchair,
-  Building2,
-  Hammer,
-  Palette,
-  type LucideIcon,
-} from "lucide-react";
 import { motion } from "framer-motion";
 import { Reveal } from "@/components/animations/Reveal";
-import { LUXURY_EASE } from "@/components/animations/motion-variants";
+import { LUXURY_EASE, viewportConfig } from "@/components/animations/motion-variants";
+import { Button } from "@/components/ui/Button";
 import { PROCESS_STEPS, SERVICES } from "@/lib/data";
-import type { Service } from "@/lib/types";
 
-const SERVICE_ICONS: Record<Service["icon"], LucideIcon> = {
-  palette: Palette,
-  armchair: Armchair,
-  hammer: Hammer,
-  building: Building2,
-};
-
-export function Services() {
+export function Services({ showCta = true }: { showCta?: boolean }) {
   return (
-    <section id="services" aria-label="Services" className="section-padding bg-surface">
-      <div className="mx-auto max-w-4xl px-6 md:px-10 lg:px-16">
+    <section id="services" aria-label="Services" className="section-pad bg-layer">
+      <div className="page-gutter mx-auto max-w-[900px]">
         <Reveal>
-          <p className="text-center text-[11px] uppercase tracking-[0.3em] text-gold">
-            Expertise
-          </p>
+          <p className="luxury-eyebrow text-muted">Expertise</p>
         </Reveal>
-        <Reveal delay={0.1}>
-          <h2 className="luxury-heading mt-3 text-center text-3xl font-light text-ivory md:text-4xl lg:text-5xl">
-            Our Services
+        <Reveal delay={0.08}>
+          <h2 className="luxury-heading mt-4 text-3xl text-foreground md:text-4xl lg:text-5xl">
+            Services
           </h2>
         </Reveal>
+        <Reveal delay={0.12}>
+          <p className="luxury-body mt-4 max-w-lg text-sm text-secondary md:text-base">
+            Minimal offerings. Maximum care. Typography does the work.
+          </p>
+        </Reveal>
 
-        <div className="mt-12 md:mt-16">
-          {SERVICES.map((service, index) => {
-            const Icon = SERVICE_ICONS[service.icon];
-            return (
-              <motion.div
-                key={service.id}
-                initial={{ opacity: 0, y: 12 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-40px" }}
-                transition={{ duration: 0.6, delay: index * 0.05, ease: LUXURY_EASE }}
-                className="group border-t border-border py-8 transition-all duration-500 hover:pl-3 md:py-10"
-              >
-                <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
-                  <div className="flex items-start gap-4">
-                    <Icon
-                      size={22}
-                      strokeWidth={1.25}
-                      className="mt-1 shrink-0 text-gold"
-                      aria-hidden="true"
-                    />
-                    <h3 className="luxury-heading text-xl font-light text-ivory md:text-2xl">
-                      {service.title}
-                    </h3>
-                  </div>
-                  <p className="luxury-body max-w-md text-sm text-muted md:pl-10">
-                    {service.description}
-                  </p>
+        <div className="mt-10 md:mt-14">
+          {SERVICES.map((service, index) => (
+            <motion.div
+              key={service.id}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={viewportConfig}
+              transition={{ duration: 0.7, delay: Math.min(index * 0.06, 0.2), ease: LUXURY_EASE }}
+              className="border-t border-border py-7 md:py-8"
+            >
+              <div className="flex flex-col gap-5 md:flex-row md:items-baseline md:justify-between md:gap-16">
+                <div className="flex items-baseline gap-5 md:gap-8">
+                  <span className="luxury-eyebrow text-muted">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <h3 className="luxury-heading text-2xl text-foreground md:text-3xl lg:text-4xl">
+                    {service.title}
+                  </h3>
                 </div>
-              </motion.div>
-            );
-          })}
+                <p className="luxury-body max-w-sm text-sm text-secondary md:text-right md:text-base">
+                  {service.description}
+                </p>
+              </div>
+            </motion.div>
+          ))}
           <div className="luxury-divider" />
         </div>
 
-        <div className="mt-16 md:mt-20">
+        <div className="mt-14 md:mt-16">
           <Reveal>
-            <p className="text-center text-[11px] uppercase tracking-[0.3em] text-gold">
-              Our Process
-            </p>
+            <p className="luxury-eyebrow text-muted">Process</p>
           </Reveal>
-          <Reveal delay={0.1}>
-            <div className="relative mt-10 grid grid-cols-2 gap-8 md:grid-cols-4 md:gap-4">
-              <div
-                className="absolute left-[12%] right-[12%] top-5 hidden h-px bg-gold/30 md:block"
-                aria-hidden="true"
-              />
-              {PROCESS_STEPS.map((step, index) => (
-                <motion.div
-                  key={step.id}
-                  initial={{ opacity: 0, y: 12 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.6, delay: index * 0.05, ease: LUXURY_EASE }}
-                  className="relative flex flex-col items-center text-center"
-                >
-                  <div className="relative z-10 flex h-10 w-10 items-center justify-center rounded-full border border-gold/40 bg-surface text-sm text-gold">
-                    {step.step}
-                  </div>
-                  <p className="luxury-heading mt-4 text-sm text-ivory md:text-base">
-                    {step.title}
-                  </p>
-                </motion.div>
-              ))}
-            </div>
-          </Reveal>
+          <div className="mt-8 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+            {PROCESS_STEPS.map((step, index) => (
+              <motion.div
+                key={step.id}
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={viewportConfig}
+                transition={{ duration: 0.7, delay: Math.min(index * 0.06, 0.2), ease: LUXURY_EASE }}
+              >
+                <p className="luxury-eyebrow text-muted">
+                  {String(step.step).padStart(2, "0")}
+                </p>
+                <h3 className="luxury-heading mt-4 text-xl text-foreground md:text-2xl">
+                  {step.title}
+                </h3>
+                <p className="luxury-body mt-3 text-sm text-secondary">{step.description}</p>
+              </motion.div>
+            ))}
+          </div>
         </div>
+
+        {showCta && (
+          <div className="mt-10 md:mt-12">
+            <Reveal>
+              <Button href="/services" variant="primary">
+                Explore Services
+              </Button>
+            </Reveal>
+          </div>
+        )}
       </div>
     </section>
   );

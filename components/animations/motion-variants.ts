@@ -1,7 +1,7 @@
 export const LUXURY_EASE = [0.16, 1, 0.3, 1] as const;
 
-export const ANIMATION_DURATION = 0.6;
-export const ANIMATION_MAX_DELAY = 0.2;
+export const ANIMATION_DURATION = 0.7;
+export const ANIMATION_MAX_DELAY = 0.6;
 
 export const fadeInUp = {
   hidden: { opacity: 0, y: 16 },

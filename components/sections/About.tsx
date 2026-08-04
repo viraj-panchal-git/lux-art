@@ -1,102 +1,125 @@
 "use client";
 
 import { Reveal } from "@/components/animations/Reveal";
+import { ImageReveal } from "@/components/animations/MaskReveal";
 import { SafeImage } from "@/components/ui/SafeImage";
-import { BRAND_NAME, CREATIVE_DIRECTOR } from "@/lib/constants";
-import { IMAGES } from "@/lib/data";
+import { Button } from "@/components/ui/Button";
+import { CREATIVE_DIRECTOR } from "@/lib/constants";
+import { IMAGES, PHILOSOPHY } from "@/lib/data";
 
-export function About() {
+export function About({ compact = false }: { compact?: boolean }) {
   return (
-    <section id="about" aria-label="About" className="section-padding bg-background">
-      <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-6 md:grid-cols-2 md:gap-16 md:px-10 lg:px-16">
-        <div>
-          <Reveal>
-            <p className="mb-4 text-[11px] uppercase tracking-[0.3em] text-gold">
-              Our Story
-            </p>
-          </Reveal>
-
-          <Reveal delay={0.1}>
-            <h2 className="luxury-heading text-3xl font-light text-ivory md:text-4xl lg:text-5xl">
-              Where Craftsmanship
-              <br />
-              Meets Design
-            </h2>
-          </Reveal>
-
-          <Reveal delay={0.15}>
-            <p className="luxury-body mt-6 text-sm text-muted md:text-base">
-              {BRAND_NAME} is a studio devoted to the art of spatial storytelling and
-              bespoke furniture. We believe exceptional interiors are not assembled — they
-              are composed, with the same precision a master craftsman brings to every joint
-              and surface.
-            </p>
-          </Reveal>
-
-          <Reveal delay={0.2}>
-            <p className="luxury-body mt-4 text-sm text-muted md:text-base">
-              From luxury interior design to custom furniture manufacturing, we partner with
-              discerning homeowners, developers, and hospitality brands across India to create
-              environments and pieces that transcend trend — timeless, intentional, and deeply
-              personal.
-            </p>
-          </Reveal>
-
-          <Reveal delay={0.2}>
-            <p className="luxury-body mt-4 text-sm text-ivory/80 md:text-base">
-              Based in India, proudly serving clients across the nation.
-            </p>
-          </Reveal>
-
-          <Reveal delay={0.2}>
-            <div className="mt-8 border-l border-gold/30 pl-5">
-              <p className="luxury-heading text-lg text-ivory">
-                {CREATIVE_DIRECTOR.name}
+    <section id="about" aria-label="About" className="section-pad bg-section">
+      <div className="page-gutter mx-auto w-full">
+        <div className="grid grid-cols-1 items-end gap-8 lg:grid-cols-12 lg:gap-12">
+          <div className="lg:col-span-5">
+            <Reveal>
+              <p className="luxury-eyebrow text-muted">Studio</p>
+            </Reveal>
+            <Reveal delay={0.08}>
+              <h2 className="luxury-heading mt-4 text-3xl text-foreground md:text-4xl lg:text-5xl">
+                Quiet luxury,
+                <br />
+                composed with care.
+              </h2>
+            </Reveal>
+            <Reveal delay={0.12}>
+              <p className="luxury-body mt-5 max-w-md text-sm text-secondary md:text-base">
+                Lux Layer is an interior design and bespoke furniture studio for clients
+                who value restraint over spectacle. We compose spaces the way a craftsman
+                builds a joint — patiently, precisely, and without waste.
               </p>
-              <p className="mt-1 text-[11px] uppercase tracking-[0.2em] text-gold">
-                {CREATIVE_DIRECTOR.title}
-              </p>
-            </div>
-          </Reveal>
+            </Reveal>
+            <Reveal delay={0.16}>
+              <div className="mt-7">
+                <p className="luxury-heading text-xl text-foreground">{CREATIVE_DIRECTOR.name}</p>
+                <p className="luxury-eyebrow mt-2 text-muted">{CREATIVE_DIRECTOR.title}</p>
+              </div>
+            </Reveal>
+            {compact && (
+              <Reveal delay={0.2}>
+                <div className="mt-8">
+                  <Button href="/about" variant="ghost">
+                    Our Story
+                  </Button>
+                </div>
+              </Reveal>
+            )}
+          </div>
 
-          <Reveal delay={0.2}>
-            <div className="mt-10 flex flex-wrap gap-10 md:gap-12">
-              <div>
-                <p className="luxury-heading text-3xl text-ivory md:text-4xl">15+</p>
-                <p className="mt-2 text-[11px] uppercase tracking-[0.2em] text-muted">
-                  Years of Excellence
-                </p>
-              </div>
-              <div>
-                <p className="luxury-heading text-3xl text-ivory md:text-4xl">120+</p>
-                <p className="mt-2 text-[11px] uppercase tracking-[0.2em] text-muted">
-                  Projects Across India
-                </p>
-              </div>
-              <div>
-                <p className="luxury-heading text-3xl text-ivory md:text-4xl">12+</p>
-                <p className="mt-2 text-[11px] uppercase tracking-[0.2em] text-muted">
-                  Cities
-                </p>
-              </div>
-            </div>
-          </Reveal>
+          <div className="lg:col-span-7">
+            <ImageReveal className="aspect-[4/5] w-full md:aspect-[5/4]">
+              <SafeImage
+                src={IMAGES.about}
+                alt="Editorial interior with warm wood and natural light"
+                fill
+                loading="lazy"
+                sizes="(max-width: 1024px) 100vw, 58vw"
+                quality={88}
+              />
+            </ImageReveal>
+          </div>
         </div>
 
-        <Reveal delay={0.1}>
-          <div className="relative aspect-[4/5] overflow-hidden bg-surface">
-            <SafeImage
-              src={IMAGES.about}
-              alt="Editorial interior design detail with warm wood and natural light"
-              fill
-              loading="lazy"
-              className="transition-transform duration-[1200ms] ease-[cubic-bezier(0.16,1,0.3,1)] hover:scale-[1.03]"
-              sizes="(max-width: 768px) 100vw, 50vw"
-              quality={85}
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-background/30 to-transparent" />
-          </div>
-        </Reveal>
+        {!compact && (
+          <>
+            <div className="mt-14 grid grid-cols-1 gap-px bg-border md:mt-16 md:grid-cols-2">
+              <ImageReveal className="aspect-[4/3] bg-section">
+                <SafeImage
+                  src={IMAGES.sketch}
+                  alt="Architectural sketch and design process"
+                  fill
+                  loading="lazy"
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                  quality={85}
+                />
+              </ImageReveal>
+              <ImageReveal className="aspect-[4/3] bg-section" delay={0.1}>
+                <SafeImage
+                  src={IMAGES.material}
+                  alt="Material samples and tactile finishes"
+                  fill
+                  loading="lazy"
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                  quality={85}
+                />
+              </ImageReveal>
+            </div>
+
+            <div className="mt-14 md:mt-16">
+              <Reveal>
+                <p className="luxury-eyebrow text-muted">Philosophy</p>
+              </Reveal>
+              <div className="mt-8 grid grid-cols-1 gap-8 border-t border-border pt-8 md:grid-cols-3 md:gap-10">
+                {PHILOSOPHY.map((item, index) => (
+                  <Reveal key={item.title} delay={Math.min(index * 0.08, 0.2)}>
+                    <h3 className="luxury-heading text-xl text-foreground md:text-2xl">
+                      {item.title}
+                    </h3>
+                    <p className="luxury-body mt-3 text-sm text-secondary md:text-base">
+                      {item.text}
+                    </p>
+                  </Reveal>
+                ))}
+              </div>
+            </div>
+
+            <div className="mt-14 flex flex-wrap gap-12 border-t border-border pt-10 md:mt-16 md:gap-16">
+              <Reveal>
+                <p className="luxury-heading text-4xl text-foreground md:text-5xl">15+</p>
+                <p className="luxury-eyebrow mt-2 text-muted">Years</p>
+              </Reveal>
+              <Reveal delay={0.08}>
+                <p className="luxury-heading text-4xl text-foreground md:text-5xl">120+</p>
+                <p className="luxury-eyebrow mt-2 text-muted">Projects</p>
+              </Reveal>
+              <Reveal delay={0.12}>
+                <p className="luxury-heading text-4xl text-foreground md:text-5xl">12+</p>
+                <p className="luxury-eyebrow mt-2 text-muted">Cities</p>
+              </Reveal>
+            </div>
+          </>
+        )}
       </div>
     </section>
   );

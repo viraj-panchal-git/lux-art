@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { type ComponentPropsWithoutRef } from "react";
 
-type ButtonVariant = "primary" | "secondary";
+type ButtonVariant = "primary" | "secondary" | "ghost";
 
 interface ButtonProps extends ComponentPropsWithoutRef<"a"> {
   variant?: ButtonVariant;
@@ -10,9 +10,11 @@ interface ButtonProps extends ComponentPropsWithoutRef<"a"> {
 
 const variantStyles: Record<ButtonVariant, string> = {
   primary:
-    "bg-gold text-background border border-gold hover:bg-gold/90 hover:border-gold/90 hover:shadow-[0_4px_24px_-8px_rgba(198,161,91,0.35)]",
+    "border border-border bg-transparent text-foreground hover:border-champagne hover:text-champagne",
   secondary:
-    "bg-transparent text-ivory border border-border hover:border-ivory/30 hover:bg-white/[0.03]",
+    "border border-border bg-transparent text-secondary hover:border-foreground hover:text-foreground",
+  ghost:
+    "border-b border-border bg-transparent px-0 py-2 text-secondary hover:border-champagne hover:text-champagne",
 };
 
 export function Button({
@@ -25,7 +27,7 @@ export function Button({
   return (
     <Link
       href={href}
-      className={`inline-flex items-center justify-center px-8 py-4 text-xs uppercase tracking-[0.2em] transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] active:scale-[0.98] ${variantStyles[variant]} ${className}`}
+      className={`inline-flex items-center justify-center px-9 py-4 text-[11px] uppercase tracking-[0.22em] transition-colors duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${variantStyles[variant]} ${className}`}
       {...props}
     >
       {children}

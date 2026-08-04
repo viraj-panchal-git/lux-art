@@ -7,6 +7,7 @@ import {
   buildWhatsAppUrl,
   CONTACT_EMAIL,
   CREATIVE_DIRECTOR,
+  OFFICE,
   WHATSAPP,
 } from "@/lib/constants";
 import { PROJECT_TYPE_GROUPS } from "@/lib/data";
@@ -37,139 +38,147 @@ export function Contact() {
       setIsRedirecting(false);
       form.reset();
       setFormKey((k) => k + 1);
-    }, 600);
+    }, 500);
   }
 
   return (
-    <section id="contact" aria-label="Contact" className="section-padding bg-background">
-      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-12 px-6 md:grid-cols-2 md:gap-16 md:px-10 lg:px-16">
-        <div>
+    <section id="contact" aria-label="Contact" className="section-pad bg-background">
+      <div className="page-gutter mx-auto grid w-full grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14">
+        <div className="lg:col-span-5">
           <Reveal>
-            <p className="text-[11px] uppercase tracking-[0.3em] text-gold">Contact</p>
+            <p className="luxury-eyebrow text-muted">Contact</p>
           </Reveal>
-          <Reveal delay={0.1}>
-            <h2 className="luxury-heading mt-3 text-3xl font-light text-ivory md:text-4xl lg:text-5xl">
-              Begin Your
+          <Reveal delay={0.08}>
+            <h2 className="luxury-heading mt-4 text-3xl text-foreground md:text-4xl lg:text-5xl">
+              Begin a
               <br />
-              Transformation
+              conversation.
             </h2>
           </Reveal>
-          <Reveal delay={0.15}>
-            <p className="luxury-body mt-6 max-w-md text-sm text-muted md:text-base">
-              Every extraordinary space begins with a conversation. Share your vision
-              — we will connect you directly with our Creative Director.
+          <Reveal delay={0.12}>
+            <p className="luxury-body mt-5 max-w-md text-sm text-secondary md:text-base">
+              Every extraordinary space begins quietly. Share your vision — we will
+              respond personally.
             </p>
           </Reveal>
-          <Reveal delay={0.2}>
-            <div className="mt-8 border-l border-gold/30 pl-5">
-              <p className="luxury-heading text-lg text-ivory">
-                {CREATIVE_DIRECTOR.name}
-              </p>
-              <p className="mt-1 text-[11px] uppercase tracking-[0.2em] text-gold">
-                {CREATIVE_DIRECTOR.title}
-              </p>
-            </div>
-          </Reveal>
-          <Reveal delay={0.2}>
-            <div className="mt-8 space-y-3">
-              <a
-                href={`https://wa.me/${WHATSAPP.phone}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="block text-sm tracking-wide text-ivory transition-opacity duration-300 hover:opacity-70"
-              >
-                WhatsApp: +91 {WHATSAPP.phone.slice(2)}
-              </a>
-              <a
-                href={`mailto:${CONTACT_EMAIL}`}
-                className="block text-sm tracking-wide text-ivory transition-opacity duration-300 hover:opacity-70"
-              >
-                Email: {CONTACT_EMAIL}
-              </a>
+
+          <Reveal delay={0.16}>
+            <div className="mt-8 space-y-6 border-t border-border pt-8">
+              <div>
+                <p className="luxury-eyebrow text-muted">Creative Director</p>
+                <p className="luxury-heading mt-3 text-xl text-foreground">
+                  {CREATIVE_DIRECTOR.name}
+                </p>
+              </div>
+              <div>
+                <p className="luxury-eyebrow text-muted">Studio</p>
+                <p className="mt-3 text-sm text-secondary">{OFFICE.region}</p>
+                <p className="text-sm text-secondary">{OFFICE.serving}</p>
+              </div>
+              <div className="space-y-3">
+                <a
+                  href={`https://wa.me/${WHATSAPP.phone}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block text-sm text-foreground transition-colors duration-500 hover:text-champagne"
+                >
+                  +91 {WHATSAPP.phone.slice(2)}
+                </a>
+                <a
+                  href={`mailto:${CONTACT_EMAIL}`}
+                  className="block text-sm text-foreground transition-colors duration-500 hover:text-champagne"
+                >
+                  {CONTACT_EMAIL}
+                </a>
+              </div>
             </div>
           </Reveal>
         </div>
 
-        <Reveal delay={0.1}>
-          <form onSubmit={handleSubmit} className="space-y-6" noValidate>
-            <div>
-              <label htmlFor="name" className="luxury-label">
-                Name
-              </label>
-              <input
-                id="name"
-                name="name"
-                type="text"
-                required
+        <div className="lg:col-span-7">
+          <Reveal delay={0.1}>
+            <form onSubmit={handleSubmit} className="space-y-6" noValidate>
+              <div>
+                <label htmlFor="name" className="luxury-label">
+                  Name
+                </label>
+                <input
+                  id="name"
+                  name="name"
+                  type="text"
+                  required
+                  disabled={isRedirecting}
+                  placeholder="Your full name"
+                  className="luxury-input disabled:opacity-50"
+                />
+              </div>
+              <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
+                <div>
+                  <label htmlFor="email" className="luxury-label">
+                    Email
+                  </label>
+                  <input
+                    id="email"
+                    name="email"
+                    type="email"
+                    required
+                    disabled={isRedirecting}
+                    placeholder="you@email.com"
+                    className="luxury-input disabled:opacity-50"
+                  />
+                </div>
+                <div>
+                  <label htmlFor="phone" className="luxury-label">
+                    Phone
+                  </label>
+                  <input
+                    id="phone"
+                    name="phone"
+                    type="tel"
+                    required
+                    disabled={isRedirecting}
+                    placeholder="+91"
+                    className="luxury-input disabled:opacity-50"
+                  />
+                </div>
+              </div>
+              <div>
+                <label id="projectType-label" htmlFor="projectType" className="luxury-label">
+                  Project Type
+                </label>
+                <ProjectTypeSelect
+                  key={formKey}
+                  id="projectType"
+                  labelId="projectType-label"
+                  name="projectType"
+                  groups={PROJECT_TYPE_GROUPS}
+                  required
+                  disabled={isRedirecting}
+                />
+              </div>
+              <div>
+                <label htmlFor="message" className="luxury-label">
+                  Message
+                </label>
+                <textarea
+                  id="message"
+                  name="message"
+                  required
+                  disabled={isRedirecting}
+                  placeholder="Tell us about your vision"
+                  className="luxury-input luxury-textarea disabled:opacity-50"
+                />
+              </div>
+              <button
+                type="submit"
                 disabled={isRedirecting}
-                placeholder="Your full name"
-                className="luxury-input disabled:opacity-50"
-              />
-            </div>
-            <div>
-              <label htmlFor="email" className="luxury-label">
-                Email
-              </label>
-              <input
-                id="email"
-                name="email"
-                type="email"
-                required
-                disabled={isRedirecting}
-                placeholder="you@email.com"
-                className="luxury-input disabled:opacity-50"
-              />
-            </div>
-            <div>
-              <label htmlFor="phone" className="luxury-label">
-                Phone
-              </label>
-              <input
-                id="phone"
-                name="phone"
-                type="tel"
-                required
-                disabled={isRedirecting}
-                placeholder="+91 your phone number"
-                className="luxury-input disabled:opacity-50"
-              />
-            </div>
-            <div>
-              <label id="projectType-label" htmlFor="projectType" className="luxury-label">
-                Project Type
-              </label>
-              <ProjectTypeSelect
-                key={formKey}
-                id="projectType"
-                labelId="projectType-label"
-                name="projectType"
-                groups={PROJECT_TYPE_GROUPS}
-                required
-                disabled={isRedirecting}
-              />
-            </div>
-            <div>
-              <label htmlFor="message" className="luxury-label">
-                Message
-              </label>
-              <textarea
-                id="message"
-                name="message"
-                required
-                disabled={isRedirecting}
-                placeholder="Tell us about your vision"
-                className="luxury-input luxury-textarea disabled:opacity-50"
-              />
-            </div>
-            <button
-              type="submit"
-              disabled={isRedirecting}
-              className="mt-2 w-full bg-gold px-8 py-4 text-xs uppercase tracking-[0.2em] text-background transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:bg-gold/90 hover:shadow-[0_4px_24px_-8px_rgba(201,169,110,0.4)] active:scale-[0.98] disabled:cursor-wait disabled:opacity-70 md:w-auto"
-            >
-              {isRedirecting ? "Redirecting to WhatsApp..." : "Request Private Consultation"}
-            </button>
-          </form>
-        </Reveal>
+                className="mt-4 border border-border bg-transparent px-10 py-4 text-[11px] uppercase tracking-[0.22em] text-foreground transition-colors duration-700 hover:border-champagne hover:text-champagne disabled:cursor-wait disabled:opacity-70"
+              >
+                {isRedirecting ? "Opening WhatsApp…" : "Request Consultation"}
+              </button>
+            </form>
+          </Reveal>
+        </div>
       </div>
     </section>
   );

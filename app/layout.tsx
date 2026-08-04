@@ -1,37 +1,45 @@
 import type { Metadata } from "next";
-import { Playfair_Display, Inter } from "next/font/google";
+import { Cormorant_Garamond, Instrument_Sans } from "next/font/google";
 import { HideDevUI } from "@/components/dev/HideDevUI";
+import { CustomCursor } from "@/components/ui/CustomCursor";
 import { Header } from "@/components/ui/Header";
+import { PageLoader } from "@/components/ui/PageLoader";
+import { SmoothScroll } from "@/components/ui/SmoothScroll";
 import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
 import { BRAND_NAME, SITE_URL } from "@/lib/constants";
 import { IMAGES } from "@/lib/data";
 import "./globals.css";
 
-const playfair = Playfair_Display({
+const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
-  variable: "--font-playfair",
+  weight: ["300", "400", "500", "600"],
+  variable: "--font-cormorant",
   display: "swap",
 });
 
-const inter = Inter({
+const instrument = Instrument_Sans({
   subsets: ["latin"],
-  variable: "--font-inter",
+  weight: ["400", "500", "600"],
+  variable: "--font-instrument",
   display: "swap",
 });
 
 const description =
-  "LuxLayer Interiors & Furniture — luxury interior design and bespoke custom furniture studio based in India. Serving discerning clients across the nation in residential, commercial, and hospitality projects.";
+  "Lux Layer Interiors — a quiet luxury interior design and bespoke furniture studio. Timeless spaces where architecture, materials, and light come together beautifully.";
 
 export const metadata: Metadata = {
-  title: `${BRAND_NAME} | Luxury Interior Design & Bespoke Furniture`,
+  title: {
+    default: `${BRAND_NAME} | Spaces Designed to Be Remembered`,
+    template: `%s | ${BRAND_NAME}`,
+  },
   description,
   keywords: [
     "luxury interior design",
     "bespoke furniture",
-    "custom furniture manufacturing",
-    "architectural spatial design",
-    "LuxLayer Interiors",
-    "India interior design",
+    "quiet luxury interiors",
+    "architectural interior design",
+    "Lux Layer Interiors",
+    "India interior design studio",
   ],
   authors: [{ name: BRAND_NAME }],
   metadataBase: new URL(SITE_URL),
@@ -39,23 +47,22 @@ export const metadata: Metadata = {
     canonical: SITE_URL,
   },
   icons: {
-    icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
-    apple: [{ url: "/apple-icon.svg", type: "image/svg+xml" }],
+    icon: [{ url: "/icon.png", type: "image/png" }],
+    apple: [{ url: "/apple-icon.png", type: "image/png" }],
   },
   openGraph: {
-    title: `${BRAND_NAME} | Luxury Interior Design & Bespoke Furniture`,
-    description:
-      "Crafting immersive environments and bespoke furnishings where architecture, material, and master craftsmanship converge.",
+    title: `${BRAND_NAME} | Spaces Designed to Be Remembered`,
+    description,
     url: SITE_URL,
     siteName: BRAND_NAME,
-    locale: "en_US",
+    locale: "en_IN",
     type: "website",
     images: [
       {
         url: IMAGES.og,
-        width: 2400,
-        height: 1600,
-        alt: "LuxLayer Interiors luxury living space",
+        width: 2000,
+        height: 1333,
+        alt: "Lux Layer Interiors luxury living space",
       },
     ],
   },
@@ -71,11 +78,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${playfair.variable} ${inter.variable}`}>
+    <html lang="en" className={`${cormorant.variable} ${instrument.variable}`}>
       <body className="overflow-x-hidden antialiased">
         <HideDevUI />
+        <SmoothScroll />
+        <PageLoader />
+        <CustomCursor />
         <Header />
-        <main>{children}</main>
+        <main id="main">{children}</main>
         <WhatsAppButton />
       </body>
     </html>

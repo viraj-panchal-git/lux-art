@@ -1,54 +1,53 @@
+export interface ProjectImage {
+  src: string;
+  alt: string;
+}
+
+export interface ProjectTestimonial {
+  quote: string;
+  attribution: string;
+}
+
 export interface Project {
   id: string;
+  slug: string;
   title: string;
   location: string;
+  category: string;
+  year: string;
   description: string;
   image: string;
   imageAlt: string;
+  story: string;
+  materials: string[];
+  gallery: ProjectImage[];
+  beforeAfter?: {
+    before: string;
+    after: string;
+    beforeAlt: string;
+    afterAlt: string;
+  };
+  testimonial?: ProjectTestimonial;
+  relatedIds: string[];
 }
 
 export interface Service {
   id: string;
   title: string;
   description: string;
-  icon: "palette" | "armchair" | "hammer" | "building";
 }
 
 export interface Testimonial {
   id: string;
   quote: string;
   attribution: string;
-  initials: string;
-}
-
-export interface Differentiator {
-  id: string;
-  title: string;
-  description: string;
-  icon: "factory" | "layers" | "sparkles" | "user";
 }
 
 export interface ProcessStep {
   id: string;
   step: number;
   title: string;
-}
-
-export interface JournalArticle {
-  id: string;
-  category: string;
-  title: string;
-  excerpt: string;
-  image: string;
-  imageAlt: string;
-}
-
-export interface ServicePackage {
-  id: string;
-  name: string;
-  tagline: string;
-  features: string[];
-  highlighted?: boolean;
+  description: string;
 }
 
 export interface ProjectTypeGroup {

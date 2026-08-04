@@ -31,18 +31,15 @@ export function SafeImage({
   return (
     <>
       {!loaded && (
-        <div
-          className="absolute inset-0 bg-surface"
-          aria-hidden="true"
-        >
-          <div className="absolute inset-0 animate-pulse bg-gradient-to-br from-surface via-background to-surface" />
-        </div>
+        <div className="absolute inset-0 bg-surface" aria-hidden="true" />
       )}
       <Image
         {...props}
         src={errored ? fallbackSrc : imgSrc}
         alt={alt}
-        className={`object-cover transition-opacity duration-[800ms] ease-[cubic-bezier(0.16,1,0.3,1)] ${loaded ? "opacity-100" : "opacity-0"} ${className}`}
+        className={`object-cover transition-opacity duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] ${
+          loaded ? "opacity-100" : "opacity-0"
+        } ${className}`}
         onLoad={(e) => {
           setLoaded(true);
           onLoad?.(e);

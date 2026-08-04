@@ -1,75 +1,42 @@
 "use client";
 
+import { motion } from "framer-motion";
 import { Reveal } from "@/components/animations/Reveal";
+import { LUXURY_EASE, viewportConfig } from "@/components/animations/motion-variants";
 import { TESTIMONIALS } from "@/lib/data";
-
-function StarRating() {
-  return (
-    <div className="flex gap-0.5 text-gold" aria-label="5 out of 5 stars">
-      {Array.from({ length: 5 }).map((_, i) => (
-        <span key={i} aria-hidden="true">
-          ★
-        </span>
-      ))}
-    </div>
-  );
-}
-
-function TestimonialCard({
-  quote,
-  attribution,
-  initials,
-}: {
-  quote: string;
-  attribution: string;
-  initials: string;
-}) {
-  return (
-    <article className="h-full overflow-visible rounded-sm border border-border bg-surface p-6 md:p-8">
-      <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:gap-4">
-        <div
-          className="flex h-12 w-12 shrink-0 items-center justify-center self-start rounded-full bg-gold/20 text-sm font-medium text-gold"
-          aria-hidden="true"
-        >
-          {initials}
-        </div>
-        <div className="min-w-0 flex-1">
-          <StarRating />
-          <blockquote className="luxury-body mt-4 text-base leading-relaxed text-ivory/90 md:text-lg">
-            &ldquo;{quote}&rdquo;
-          </blockquote>
-          <p className="mt-6 text-[11px] uppercase tracking-[0.2em] text-muted">
-            {attribution}
-          </p>
-        </div>
-      </div>
-    </article>
-  );
-}
 
 export function Testimonials() {
   return (
-    <section aria-label="Testimonials" className="section-padding bg-background">
-      <div className="mx-auto max-w-7xl px-6 md:px-10 lg:px-16">
+    <section aria-label="Testimonials" className="bg-layer py-12 md:py-16">
+      <div className="page-gutter mx-auto max-w-[1100px]">
         <Reveal>
-          <p className="text-center text-[11px] uppercase tracking-[0.3em] text-gold">
-            Client Voices
-          </p>
-        </Reveal>
-        <Reveal delay={0.1}>
-          <h2 className="luxury-heading mt-3 text-center text-3xl font-light text-ivory md:text-4xl">
-            Testimonials
-          </h2>
+          <p className="luxury-eyebrow text-muted">Client Voices</p>
         </Reveal>
 
-        <div className="mt-12 grid grid-cols-1 gap-6 md:mt-16 md:grid-cols-2 md:gap-8">
-          {TESTIMONIALS.map((testimonial) => (
-            <TestimonialCard
-              key={testimonial.id}
-              quote={testimonial.quote}
-              attribution={testimonial.attribution}
-              initials={testimonial.initials}
-            />
+        <div className="mt-6 grid grid-cols-1 gap-0 border-t border-border md:mt-8 md:grid-cols-2">
+          {TESTIMONIALS.map((item, index) => (
+            <motion.blockquote
+              key={item.id}
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={viewportConfig}
+              transition={{ duration: 0.7, delay: Math.min(index * 0.05, 0.15), ease: LUXURY_EASE }}
+              className={`border-b border-border py-6 md:py-7 ${
+                index % 2 === 0 ? "md:border-r md:pr-8" : "md:pl-8"
+              }`}
+            >
+              <p className="luxury-heading text-lg font-light text-foreground md:text-xl lg:leading-snug">
+                <span className="text-muted/50" aria-hidden="true">
+                  “
+                </span>
+                {item.quote}
+              </p>
+              <footer className="mt-4">
+                <cite className="luxury-eyebrow not-italic text-muted">
+                  {item.attribution}
+                </cite>
+              </footer>
+            </motion.blockquote>
           ))}
         </div>
       </div>
