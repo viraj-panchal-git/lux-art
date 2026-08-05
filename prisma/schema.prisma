@@ -1,0 +1,198 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id             String          @id @default(cuid())
+  email          String          @unique
+  passwordHash   String
+  name           String
+  phone          String?
+  role           String          @default("CLIENT")
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+  assignedLeads  Lead[]          @relation("AssignedLeads")
+  leadNotes      LeadNote[]
+  clientProjects ClientProject[]
+  supportTickets SupportTicket[]
+}
+
+model Lead {
+  id                  String     @id @default(cuid())
+  fullName            String
+  phone               String
+  email               String
+  city                String
+  propertyType        String
+  projectType         String
+  budget              String
+  preferredCollection String?
+  message             String?
+  status              String     @default("NEW")
+  assignedToId        String?
+  assignedTo          User?      @relation("AssignedLeads", fields: [assignedToId], references: [id])
+  notes               LeadNote[]
+  createdAt           DateTime   @default(now())
+  updatedAt           DateTime   @updatedAt
+}
+
+model LeadNote {
+  id        String   @id @default(cuid())
+  leadId    String
+  lead      Lead     @relation(fields: [leadId], references: [id], onDelete: Cascade)
+  authorId  String?
+  author    User?    @relation(fields: [authorId], references: [id])
+  body      String
+  createdAt DateTime @default(now())
+}
+
+model Project {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  title       String
+  location    String
+  category    String
+  year        String
+  description String
+  image       String
+  imageAlt    String
+  story       String
+  materials   String
+  gallery     String
+  beforeAfter String?
+  videoUrl    String?
+  testimonial String?
+  relatedIds  String?
+  featured    Boolean  @default(false)
+  published   Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Collection {
+  id                  String  @id @default(cuid())
+  slug                String  @unique
+  name                String
+  tagline             String
+  story               String
+  lifestyle           String
+  features            String
+  materialStandard    String
+  warranty            String
+  recommendedProperty String
+  upgradePath         String
+  gallery             String
+  faqs                String
+  order               Int     @default(0)
+  published           Boolean @default(true)
+}
+
+model Service {
+  id             String  @id @default(cuid())
+  slug           String  @unique
+  name           String
+  category       String
+  tagline        String
+  description    String
+  heroImage      String
+  features       String
+  gallery        String
+  faqs           String
+  collectionSlug String?
+  published      Boolean @default(true)
+  order          Int     @default(0)
+}
+
+model Material {
+  id          String  @id @default(cuid())
+  slug        String  @unique
+  brand       String
+  category    String
+  description String
+  whyWeUse    String
+  image       String?
+  order       Int     @default(0)
+  published   Boolean @default(true)
+}
+
+model Testimonial {
+  id          String  @id @default(cuid())
+  quote       String
+  attribution String
+  location    String?
+  rating      Int     @default(5)
+  featured    Boolean @default(true)
+  order       Int     @default(0)
+}
+
+model Faq {
+  id        String  @id @default(cuid())
+  question  String
+  answer    String
+  category  String  @default("general")
+  order     Int     @default(0)
+  published Boolean @default(true)
+}
+
+model BlogPost {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  title       String
+  excerpt     String
+  content     String
+  coverImage  String
+  category    String
+  published   Boolean  @default(true)
+  publishedAt DateTime @default(now())
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model MediaAsset {
+  id        String   @id @default(cuid())
+  url       String
+  publicId  String?
+  alt       String?
+  folder    String?
+  createdAt DateTime @default(now())
+}
+
+model ClientProject {
+  id        String          @id @default(cuid())
+  userId    String
+  user      User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title     String
+  location  String
+  status    String          @default("In Progress")
+  progress  Int             @default(0)
+  startDate DateTime?
+  endDate   DateTime?
+  timeline  String?
+  documents String?
+  drawings  String?
+  designs3d String?
+  invoices  String?
+  warranty  String?
+  updates   String?
+  createdAt DateTime        @default(now())
+  updatedAt DateTime        @updatedAt
+  tickets   SupportTicket[]
+}
+
+model SupportTicket {
+  id              String         @id @default(cuid())
+  userId          String
+  user            User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  clientProjectId String?
+  clientProject   ClientProject? @relation(fields: [clientProjectId], references: [id])
+  subject         String
+  body            String
+  status          String         @default("Open")
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+}

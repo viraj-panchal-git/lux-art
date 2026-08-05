@@ -1,21 +1,39 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/constants";
-import { PROJECTS } from "@/lib/data";
+import { BLOG_POSTS, COLLECTIONS, PROJECTS, SERVICES } from "@/lib/data";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const projectEntries = PROJECTS.map((project) => ({
-    url: `${SITE_URL}/projects/${project.slug}`,
-    lastModified: new Date(),
+  const now = new Date();
+  const entry = (path: string, priority: number) => ({
+    url: `${SITE_URL}${path}`,
+    lastModified: now,
     changeFrequency: "monthly" as const,
-    priority: 0.8,
-  }));
+    priority,
+  });
+
+  const staticPaths = [
+    "",
+    "/about",
+    "/why-luxlayer",
+    "/process",
+    "/materials",
+    "/warranty",
+    "/services",
+    "/collections",
+    "/portfolio",
+    "/blog",
+    "/cost-calculator",
+    "/contact",
+    "/privacy",
+    "/terms",
+    "/refund-policy",
+  ];
 
   return [
-    { url: SITE_URL, lastModified: new Date(), changeFrequency: "weekly", priority: 1 },
-    { url: `${SITE_URL}/projects`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.9 },
-    { url: `${SITE_URL}/services`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.7 },
-    { url: `${SITE_URL}/about`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.7 },
-    { url: `${SITE_URL}/contact`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },
-    ...projectEntries,
+    ...staticPaths.map((path) => entry(path, path === "" ? 1 : 0.7)),
+    ...SERVICES.map((s) => entry(`/services/${s.slug}`, 0.8)),
+    ...COLLECTIONS.map((c) => entry(`/collections/${c.slug}`, 0.8)),
+    ...PROJECTS.map((p) => entry(`/portfolio/${p.slug}`, 0.8)),
+    ...BLOG_POSTS.map((b) => entry(`/blog/${b.slug}`, 0.6)),
   ];
 }

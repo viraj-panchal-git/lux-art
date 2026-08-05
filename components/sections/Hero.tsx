@@ -1,87 +1,80 @@
 "use client";
 
-import { motion, useScroll, useTransform } from "framer-motion";
-import { useRef } from "react";
-import { FadeIn } from "@/components/animations/FadeIn";
-import { Button } from "@/components/ui/Button";
-import { SafeImage } from "@/components/ui/SafeImage";
+import { motion } from "framer-motion";
+import Image from "next/image";
+import { LinkButton } from "@/components/ui/LinkButton";
+import { BRAND_NAME } from "@/lib/constants";
 import { IMAGES } from "@/lib/data";
 
 export function Hero() {
-  const ref = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start start", "end start"],
-  });
-
-  const imageScale = useTransform(scrollYProgress, [0, 1], [1.08, 1]);
-  const textOpacity = useTransform(scrollYProgress, [0, 0.55], [1, 0]);
-  const textY = useTransform(scrollYProgress, [0, 0.55], [0, -40]);
-  const overlayOpacity = useTransform(scrollYProgress, [0, 1], [0.28, 0.5]);
-
   return (
-    <section
-      ref={ref}
-      id="hero"
-      aria-label="Hero"
-      className="relative flex min-h-[100svh] items-center justify-center overflow-hidden"
-    >
-      <motion.div style={{ scale: imageScale }} className="absolute inset-0">
-        <SafeImage
-          src={IMAGES.hero}
-          alt="Luxury interior living space with warm lighting and refined materials"
-          fill
-          priority
-          sizes="100vw"
-          quality={90}
-        />
-      </motion.div>
+    <section className="relative flex min-h-[100svh] items-end overflow-hidden bg-charcoal">
+      <div className="absolute inset-0">
+        <motion.div
+          initial={{ scale: 1.08 }}
+          animate={{ scale: 1 }}
+          transition={{ duration: 2.4, ease: [0.16, 1, 0.3, 1] }}
+          className="relative h-full w-full"
+        >
+          <Image
+            src={IMAGES.hero}
+            alt="LuxLayer Interiors luxury living space"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover"
+          />
+        </motion.div>
+        <div className="absolute inset-0 bg-gradient-to-t from-charcoal/90 via-charcoal/35 to-charcoal/20" />
+      </div>
 
-      <motion.div
-        style={{ opacity: overlayOpacity }}
-        className="absolute inset-0 bg-background"
-        aria-hidden="true"
-      />
-
-      <motion.div
-        style={{ opacity: textOpacity, y: textY }}
-        className="relative z-10 page-gutter mx-auto max-w-4xl text-center"
-      >
-        <FadeIn delay={0.15}>
-          <p className="luxury-eyebrow mb-5 text-muted">Lux Layer Interiors</p>
-        </FadeIn>
-
-        <FadeIn delay={0.2}>
-          <h1 className="luxury-heading text-[2.35rem] text-foreground sm:text-5xl md:text-6xl lg:text-7xl">
-            Spaces Designed
-            <br />
-            to Be Remembered.
-          </h1>
-        </FadeIn>
-
-        <FadeIn delay={0.25}>
-          <p className="luxury-body mx-auto mt-5 max-w-xl text-sm text-secondary md:text-base">
-            We create timeless interiors where architecture, materials, and light
-            come together beautifully.
-          </p>
-        </FadeIn>
-
-        <FadeIn delay={0.3}>
-          <div className="mt-8">
-            <Button href="/projects" variant="primary">
-              View Our Work
-            </Button>
-          </div>
-        </FadeIn>
-      </motion.div>
-
-      <div className="absolute bottom-10 left-1/2 z-10 -translate-x-1/2">
-        <FadeIn delay={0.5}>
-          <div className="flex flex-col items-center gap-3">
-            <span className="luxury-eyebrow text-muted">Scroll</span>
-            <span className="block h-10 w-px bg-border" aria-hidden="true" />
-          </div>
-        </FadeIn>
+      <div className="page-gutter relative z-10 mx-auto w-full max-w-[1600px] pb-16 pt-32 md:pb-24">
+        <motion.p
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.9, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
+          className="luxury-eyebrow text-champagne"
+        >
+          {BRAND_NAME}
+        </motion.p>
+        <motion.h1
+          initial={{ opacity: 0, y: 28 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1, delay: 0.5, ease: [0.16, 1, 0.3, 1] }}
+          className="luxury-heading mt-5 max-w-4xl text-5xl text-ivory md:text-7xl lg:text-8xl"
+        >
+          Interiors composed for a life well lived.
+        </motion.h1>
+        <motion.p
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.9, delay: 0.7, ease: [0.16, 1, 0.3, 1] }}
+          className="luxury-body mt-6 max-w-xl text-base text-stone md:text-lg"
+        >
+          Luxury turnkey design & execution from Ahmedabad — delivered with quiet
+          precision across India.
+        </motion.p>
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.9, ease: [0.16, 1, 0.3, 1] }}
+          className="mt-10 flex flex-wrap gap-4"
+        >
+          <LinkButton
+            href="/contact"
+            variant="brass"
+            className="border-champagne bg-champagne text-charcoal hover:bg-ivory"
+          >
+            Book Free Consultation
+          </LinkButton>
+          <LinkButton
+            href="/portfolio"
+            variant="secondary"
+            className="border-ivory/40 text-ivory hover:border-champagne hover:text-champagne"
+          >
+            Explore Projects
+          </LinkButton>
+        </motion.div>
       </div>
     </section>
   );

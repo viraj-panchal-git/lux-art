@@ -1,0 +1,12 @@
+import { auth } from "@/lib/auth";
+import { prisma } from "@/lib/prisma";
+import { createSupportTicket } from "@/lib/actions/client";
+
+export default async function SupportPage() {
+  const session = await auth();
+  const [tickets, projects] = await Promise.all([
+    prisma.supportTicket.findMany({ where: { userId: session!.user.id }, include: { clientProject: true }, orderBy: { updatedAt: "desc" } }),
+    prisma.clientProject.findMany({ where: { userId: session!.user.id }, select: { id: true, title: true } }),
+  ]);
+  return <section><p className="luxury-eyebrow text-brass">Project assistance</p><h1 className="luxury-heading mt-2 text-5xl">Support</h1><div className="mt-10 grid gap-12 lg:grid-cols-[.8fr_1.2fr]"><form action={async (formData) => { "use server"; await createSupportTicket(String(formData.get("subject")), String(formData.get("body")), String(formData.get("projectId") || "")); }} className="border border-border p-6"><p className="luxury-eyebrow text-muted">Open a conversation</p><label className="mt-5 block"><span className="luxury-label">Subject</span><input className="luxury-input" name="subject" required /></label><label className="mt-5 block"><span className="luxury-label">Project</span><select className="luxury-input" name="projectId"><option value="">General question</option>{projects.map((project) => <option value={project.id} key={project.id}>{project.title}</option>)}</select></label><label className="mt-5 block"><span className="luxury-label">Message</span><textarea className="luxury-input luxury-textarea" name="body" required /></label><button className="mt-6 bg-charcoal px-4 py-3 text-xs uppercase tracking-[0.16em] text-warm hover:bg-brass">Send request</button></form><div><p className="luxury-eyebrow text-muted">Your requests</p><div className="mt-4 divide-y divide-border border-y border-border">{tickets.map((ticket) => <article key={ticket.id} className="py-5"><div className="flex justify-between gap-3"><p>{ticket.subject}</p><span className="text-xs uppercase tracking-[0.14em] text-brass">{ticket.status}</span></div><p className="mt-2 text-sm leading-6 text-muted">{ticket.body}</p><p className="mt-2 text-xs text-muted">{ticket.clientProject?.title || "General"} · {ticket.createdAt.toLocaleDateString("en-IN")}</p></article>)}{!tickets.length && <p className="py-6 text-sm text-muted">No support requests yet.</p>}</div></div></div></section>;
+}

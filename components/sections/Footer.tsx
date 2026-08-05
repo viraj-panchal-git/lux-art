@@ -3,82 +3,113 @@ import { BrandLogo } from "@/components/ui/BrandLogo";
 import {
   BRAND_NAME,
   CONTACT_EMAIL,
+  CONTACT_PHONE,
   CREATIVE_DIRECTOR,
-  NAV_LINKS,
-  SITE_URL,
+  FOOTER_LINKS,
+  OFFICE,
   WHATSAPP,
 } from "@/lib/constants";
 
 export function Footer() {
   return (
-    <footer className="border-t border-border bg-section">
-      <div className="page-gutter w-full py-12 md:py-16">
-        <div className="flex flex-col items-center text-center">
-          <BrandLogo size="footer" className="object-center" />
-          <p className="luxury-body mx-auto mt-5 max-w-md text-sm text-secondary">
-            Timeless interiors where architecture, materials, and light come together
-            beautifully.
-          </p>
-        </div>
-
-        <div className="luxury-divider mt-10" />
-
-        <div className="mt-10 grid grid-cols-1 gap-10 text-center sm:grid-cols-3 sm:gap-8 sm:text-left">
+    <footer className="border-t border-border bg-charcoal text-ivory">
+      <div className="page-gutter mx-auto w-full max-w-[1600px] py-16 md:py-20">
+        <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div>
-            <p className="luxury-eyebrow text-muted">Studio</p>
-            <div className="mt-4">
-              <p className="text-sm text-foreground">{CREATIVE_DIRECTOR.name}</p>
-              <p className="luxury-eyebrow mt-2 text-muted">{CREATIVE_DIRECTOR.title}</p>
-            </div>
-            <p className="mt-4 text-sm text-muted">India · Nationwide</p>
+            <BrandLogo size="footer" light className="text-ivory" />
+            <p className="luxury-body mt-6 max-w-sm text-sm text-stone">
+              Luxury turnkey interior design & execution — from Ahmedabad to every
+              corner of India.
+            </p>
+            <p className="mt-6 text-sm text-stone">
+              {CREATIVE_DIRECTOR.name}
+              <span className="mx-2 text-champagne">·</span>
+              {CREATIVE_DIRECTOR.title}
+            </p>
           </div>
 
-          <nav aria-label="Footer">
-            <p className="luxury-eyebrow text-muted">Navigate</p>
-            <ul className="mt-4 flex flex-col items-center gap-2.5 sm:items-start">
-              {NAV_LINKS.map((link) => (
+          <div>
+            <p className="luxury-eyebrow text-champagne">Explore</p>
+            <ul className="mt-5 space-y-3">
+              {FOOTER_LINKS.explore.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-sm text-secondary transition-colors duration-500 hover:text-champagne"
+                    className="text-sm text-stone transition-colors hover:text-ivory"
                   >
                     {link.label}
                   </Link>
                 </li>
               ))}
             </ul>
-          </nav>
+          </div>
 
           <div>
-            <p className="luxury-eyebrow text-muted">Contact</p>
-            <div className="mt-4 space-y-2.5">
-              <a
-                href={`https://wa.me/${WHATSAPP.phone}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="block text-sm text-secondary transition-colors duration-500 hover:text-champagne"
-              >
-                +91 {WHATSAPP.phone.slice(2)}
-              </a>
-              <a
-                href={`mailto:${CONTACT_EMAIL}`}
-                className="block text-sm text-secondary transition-colors duration-500 hover:text-champagne"
-              >
-                {CONTACT_EMAIL}
-              </a>
-            </div>
+            <p className="luxury-eyebrow text-champagne">Company</p>
+            <ul className="mt-5 space-y-3">
+              {FOOTER_LINKS.company.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    className="text-sm text-stone transition-colors hover:text-ivory"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <p className="luxury-eyebrow text-champagne">Contact</p>
+            <ul className="mt-5 space-y-3 text-sm text-stone">
+              <li>
+                <a href={`tel:${CONTACT_PHONE}`} className="hover:text-ivory">
+                  {CONTACT_PHONE}
+                </a>
+              </li>
+              <li>
+                <a href={`mailto:${CONTACT_EMAIL}`} className="hover:text-ivory">
+                  {CONTACT_EMAIL}
+                </a>
+              </li>
+              <li>
+                <a
+                  href={`https://wa.me/${WHATSAPP.phone}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-ivory"
+                >
+                  WhatsApp
+                </a>
+              </li>
+              <li className="pt-2">{OFFICE.region}</li>
+              <li>{OFFICE.hours}</li>
+            </ul>
           </div>
         </div>
 
-        <div className="luxury-divider mt-10" />
-
-        <div className="mt-6 flex flex-col items-center gap-2 text-center md:flex-row md:justify-between md:text-left">
-          <p className="text-[11px] tracking-[0.15em] text-muted">
-            © {new Date().getFullYear()} {BRAND_NAME}
+        <div className="mt-14 flex flex-col gap-4 border-t border-white/10 pt-8 md:flex-row md:items-center md:justify-between">
+          <p className="text-[11px] tracking-[0.15em] text-stone">
+            © {new Date().getFullYear()} {BRAND_NAME}. All rights reserved.
           </p>
-          <p className="text-[11px] tracking-[0.15em] text-muted">
-            {SITE_URL.replace("https://", "")}
-          </p>
+          <div className="flex flex-wrap gap-5">
+            {FOOTER_LINKS.legal.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className="text-[11px] tracking-[0.15em] text-stone hover:text-ivory"
+              >
+                {link.label}
+              </Link>
+            ))}
+            <Link
+              href="/login"
+              className="text-[11px] tracking-[0.15em] text-stone hover:text-ivory"
+            >
+              Client Login
+            </Link>
+          </div>
         </div>
       </div>
     </footer>

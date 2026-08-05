@@ -1,22 +1,39 @@
-import type { Metadata } from "next";
-import { About } from "@/components/sections/About";
-import { Contact } from "@/components/sections/Contact";
-import { Footer } from "@/components/sections/Footer";
+import { createMetadata } from "@/lib/seo";
+import { IMAGES } from "@/lib/data";
+import { PageHero } from "@/components/layout/PageChrome";
+import { SimplePageShell } from "@/components/layout/SimplePageShell";
+import { Section } from "@/components/layout/MarketingBlocks";
 
-export const metadata: Metadata = {
-  title: "About",
-  description:
-    "Lux Layer Interiors — a quiet luxury studio led by Creative Director Trupal Panchal. Craftsmanship, restraint, and timeless spatial design.",
-};
+export const metadata = createMetadata({
+  title: "About LuxLayer",
+  description: "Ahmedabad-rooted luxury interior design under Trupal Panchal.",
+  path: "/about",
+  image: IMAGES.about,
+});
 
-export default function AboutPage() {
+export default function Page() {
   return (
-    <>
-      <div className="pt-16 md:pt-20">
-        <About />
-      </div>
-      <Contact />
-      <Footer />
-    </>
+    <SimplePageShell>
+      <PageHero
+        eyebrow="LuxLayer Interiors"
+        title="About LuxLayer"
+        subtitle="Ahmedabad-rooted luxury interior design under Trupal Panchal."
+        image={IMAGES.about}
+        imageAlt="LuxLayer interior"
+      />
+      <Section eyebrow="Our perspective" title="Designed with lasting intent.">
+        <p>
+          LuxLayer began in Ahmedabad with a simple conviction: a home should
+          carry its owners&apos; lives, not a designer&apos;s signature. We pair a
+          calm, editorial eye with exacting turnkey execution for residences and
+          commercial spaces across India.
+        </p>
+        <p className="mt-4">
+          Director Trupal Panchal guides every project with a deliberate
+          approach: listen deeply, specify honestly, and let material,
+          proportion, and light do the talking.
+        </p>
+      </Section>
+    </SimplePageShell>
   );
 }

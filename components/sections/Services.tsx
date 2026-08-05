@@ -1,90 +1,73 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { Reveal } from "@/components/animations/Reveal";
-import { LUXURY_EASE, viewportConfig } from "@/components/animations/motion-variants";
-import { Button } from "@/components/ui/Button";
-import { PROCESS_STEPS, SERVICES } from "@/lib/data";
+import Link from "next/link";
+import { FadeIn } from "@/components/animations/FadeIn";
+import { LinkButton } from "@/components/ui/LinkButton";
+import type { ServiceItem } from "@/lib/types";
 
-export function Services({ showCta = true }: { showCta?: boolean }) {
+export function Services({
+  services,
+  showCta = true,
+}: {
+  services: ServiceItem[];
+  showCta?: boolean;
+}) {
+  const groups = [
+    {
+      title: "Residential",
+      items: services.filter((s) => s.category === "Residential").slice(0, 6),
+    },
+    {
+      title: "Commercial",
+      items: services.filter((s) => s.category === "Commercial").slice(0, 4),
+    },
+  ];
+
   return (
-    <section id="services" aria-label="Services" className="section-pad bg-layer">
-      <div className="page-gutter mx-auto max-w-[900px]">
-        <Reveal>
-          <p className="luxury-eyebrow text-muted">Expertise</p>
-        </Reveal>
-        <Reveal delay={0.08}>
-          <h2 className="luxury-heading mt-4 text-3xl text-foreground md:text-4xl lg:text-5xl">
-            Services
+    <section id="services" className="section-pad bg-layer">
+      <div className="page-gutter mx-auto max-w-[1600px]">
+        <FadeIn>
+          <p className="luxury-eyebrow text-champagne">Our Expertise</p>
+          <h2 className="luxury-heading mt-4 max-w-2xl text-4xl text-foreground md:text-6xl">
+            Spaces shaped around how you live and work.
           </h2>
-        </Reveal>
-        <Reveal delay={0.12}>
-          <p className="luxury-body mt-4 max-w-lg text-sm text-secondary md:text-base">
-            Minimal offerings. Maximum care. Typography does the work.
-          </p>
-        </Reveal>
-
-        <div className="mt-10 md:mt-14">
-          {SERVICES.map((service, index) => (
-            <motion.div
-              key={service.id}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={viewportConfig}
-              transition={{ duration: 0.7, delay: Math.min(index * 0.06, 0.2), ease: LUXURY_EASE }}
-              className="border-t border-border py-7 md:py-8"
-            >
-              <div className="flex flex-col gap-5 md:flex-row md:items-baseline md:justify-between md:gap-16">
-                <div className="flex items-baseline gap-5 md:gap-8">
-                  <span className="luxury-eyebrow text-muted">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <h3 className="luxury-heading text-2xl text-foreground md:text-3xl lg:text-4xl">
-                    {service.title}
-                  </h3>
-                </div>
-                <p className="luxury-body max-w-sm text-sm text-secondary md:text-right md:text-base">
-                  {service.description}
-                </p>
+        </FadeIn>
+        <div className="mt-14 grid gap-12 lg:grid-cols-2 lg:gap-20">
+          {groups.map((group, groupIndex) => (
+            <FadeIn key={group.title} delay={0.1 + groupIndex * 0.08}>
+              <p className="luxury-eyebrow text-muted">{group.title}</p>
+              <div className="mt-5 border-t border-border">
+                {group.items.map((service, index) => (
+                  <Link
+                    key={service.slug}
+                    href={`/services/${service.slug}`}
+                    className="group flex items-center justify-between border-b border-border py-5"
+                  >
+                    <span className="flex items-baseline gap-4">
+                      <span className="luxury-eyebrow text-muted">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                      <span className="luxury-heading text-2xl text-foreground md:text-3xl">
+                        {service.name}
+                      </span>
+                    </span>
+                    <span className="text-champagne transition-transform duration-300 group-hover:translate-x-1">
+                      ↗
+                    </span>
+                  </Link>
+                ))}
               </div>
-            </motion.div>
+            </FadeIn>
           ))}
-          <div className="luxury-divider" />
         </div>
-
-        <div className="mt-14 md:mt-16">
-          <Reveal>
-            <p className="luxury-eyebrow text-muted">Process</p>
-          </Reveal>
-          <div className="mt-8 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
-            {PROCESS_STEPS.map((step, index) => (
-              <motion.div
-                key={step.id}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={viewportConfig}
-                transition={{ duration: 0.7, delay: Math.min(index * 0.06, 0.2), ease: LUXURY_EASE }}
-              >
-                <p className="luxury-eyebrow text-muted">
-                  {String(step.step).padStart(2, "0")}
-                </p>
-                <h3 className="luxury-heading mt-4 text-xl text-foreground md:text-2xl">
-                  {step.title}
-                </h3>
-                <p className="luxury-body mt-3 text-sm text-secondary">{step.description}</p>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-
         {showCta && (
-          <div className="mt-10 md:mt-12">
-            <Reveal>
-              <Button href="/services" variant="primary">
-                Explore Services
-              </Button>
-            </Reveal>
-          </div>
+          <FadeIn delay={0.25}>
+            <div className="mt-10">
+              <LinkButton href="/services" variant="secondary">
+                Explore all services
+              </LinkButton>
+            </div>
+          </FadeIn>
         )}
       </div>
     </section>

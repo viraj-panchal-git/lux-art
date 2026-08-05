@@ -1,16 +1,29 @@
 "use client";
 
+import Lenis from "lenis";
 import { useEffect } from "react";
 
-/** Softens native scroll feel without third-party libraries. */
 export function SmoothScroll() {
   useEffect(() => {
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduceMotion) return;
 
-    document.documentElement.style.scrollBehavior = "smooth";
+    const lenis = new Lenis({
+      duration: 1.2,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+    });
+
+    let frame = 0;
+    function raf(time: number) {
+      lenis.raf(time);
+      frame = requestAnimationFrame(raf);
+    }
+    frame = requestAnimationFrame(raf);
+
     return () => {
-      document.documentElement.style.scrollBehavior = "";
+      cancelAnimationFrame(frame);
+      lenis.destroy();
     };
   }, []);
 

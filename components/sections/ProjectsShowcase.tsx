@@ -1,109 +1,69 @@
 "use client";
 
-import { motion } from "framer-motion";
+import Image from "next/image";
 import Link from "next/link";
-import { ImageReveal } from "@/components/animations/MaskReveal";
-import { Reveal } from "@/components/animations/Reveal";
-import { LUXURY_EASE, viewportConfig } from "@/components/animations/motion-variants";
-import { SafeImage } from "@/components/ui/SafeImage";
-import { Button } from "@/components/ui/Button";
-import { PROJECTS } from "@/lib/data";
+import { FadeIn } from "@/components/animations/FadeIn";
+import { LinkButton } from "@/components/ui/LinkButton";
 import type { Project } from "@/lib/types";
 
-function ProjectPanel({ project, index }: { project: Project; index: number }) {
-  return (
-    <motion.article
-      initial={{ opacity: 0 }}
-      whileInView={{ opacity: 1 }}
-      viewport={viewportConfig}
-      transition={{ duration: 0.9, ease: LUXURY_EASE }}
-      className="group relative min-h-[78svh] md:min-h-[85svh]"
-    >
-      <Link
-        href={`/projects/${project.slug}`}
-        className="relative block h-[78svh] w-full overflow-hidden md:h-[85svh]"
-        data-cursor="hover"
-        aria-label={`${project.title}, ${project.location}`}
-      >
-        <ImageReveal className="absolute inset-0 h-full w-full" delay={index === 0 ? 0 : 0.05}>
-          <SafeImage
-            src={project.image}
-            alt={project.imageAlt}
-            fill
-            loading="lazy"
-            className="transition-transform duration-[1400ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
-            sizes="100vw"
-            quality={88}
-          />
-        </ImageReveal>
-
-        <div className="absolute inset-0 bg-background/25 transition-colors duration-700 group-hover:bg-background/35" />
-
-        <div className="absolute inset-x-0 bottom-0 page-gutter pb-8 md:pb-12">
-          <div className="mx-auto flex w-full flex-col gap-3 md:flex-row md:items-end md:justify-between">
-            <div>
-              <p className="luxury-eyebrow text-secondary">
-                {project.location}
-                <span className="mx-3 text-muted">·</span>
-                {project.category}
-              </p>
-              <h3 className="luxury-heading mt-3 text-3xl text-foreground md:text-4xl lg:text-5xl">
-                {project.title}
-              </h3>
-            </div>
-            <p className="luxury-eyebrow text-muted transition-colors duration-500 group-hover:text-champagne">
-              View Project
-            </p>
-          </div>
-        </div>
-      </Link>
-    </motion.article>
-  );
-}
-
 export function ProjectsShowcase({
-  limit,
+  projects,
   showHeader = true,
 }: {
-  limit?: number;
+  projects: Project[];
   showHeader?: boolean;
 }) {
-  const items = limit ? PROJECTS.slice(0, limit) : PROJECTS;
-
+  const list = projects.slice(0, 4);
   return (
-    <section id="projects" aria-label="Projects" className="bg-portfolio">
-      {showHeader && (
-        <header className="section-pad pb-8 md:pb-10">
-          <div className="page-gutter mx-auto w-full">
-            <Reveal>
-              <p className="luxury-eyebrow text-muted">Selected Work</p>
-            </Reveal>
-            <Reveal delay={0.08}>
-              <h2 className="luxury-heading mt-4 max-w-3xl text-3xl text-foreground md:text-4xl lg:text-5xl">
-                Projects presented
-                <br />
-                as an exhibition.
-              </h2>
-            </Reveal>
-          </div>
-        </header>
-      )}
-
-      <div>
-        {items.map((project, index) => (
-          <ProjectPanel key={project.id} project={project} index={index} />
-        ))}
-      </div>
-
-      {limit && limit < PROJECTS.length && (
-        <div className="section-pad flex justify-center pt-10 md:pt-12">
-          <Reveal>
-            <Button href="/projects" variant="primary">
-              View All Projects
-            </Button>
-          </Reveal>
+    <section className="section-pad bg-background">
+      <div className="page-gutter mx-auto max-w-[1600px]">
+        {showHeader && (
+          <FadeIn>
+            <p className="luxury-eyebrow text-champagne">Selected Work</p>
+            <h2 className="luxury-heading mt-4 max-w-2xl text-4xl text-foreground md:text-6xl">
+              Interiors with a sense of place.
+            </h2>
+          </FadeIn>
+        )}
+        <div className="mt-12 grid gap-5 md:grid-cols-2">
+          {list.map((project, index) => (
+            <FadeIn
+              key={project.slug}
+              delay={0.08 + index * 0.06}
+              className={index === 0 ? "md:col-span-2" : ""}
+            >
+              <Link
+                href={`/portfolio/${project.slug}`}
+                className={`group relative block overflow-hidden ${index === 0 ? "aspect-[16/8]" : "aspect-[4/5]"}`}
+              >
+                <Image
+                  src={project.image}
+                  alt={project.imageAlt}
+                  fill
+                  sizes={index === 0 ? "100vw" : "(max-width: 768px) 100vw, 50vw"}
+                  className="object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-foreground/70 via-transparent to-transparent" />
+                <div className="absolute inset-x-0 bottom-0 p-6 md:p-8">
+                  <p className="luxury-eyebrow text-champagne">
+                    {project.category} · {project.location}
+                  </p>
+                  <h3 className="luxury-heading mt-2 text-3xl text-background md:text-4xl">
+                    {project.title}
+                  </h3>
+                </div>
+              </Link>
+            </FadeIn>
+          ))}
         </div>
-      )}
+        <FadeIn delay={0.3}>
+          <div className="mt-10">
+            <LinkButton href="/portfolio" variant="secondary">
+              View all projects
+            </LinkButton>
+          </div>
+        </FadeIn>
+      </div>
     </section>
   );
 }

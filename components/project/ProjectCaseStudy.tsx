@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Reveal } from "@/components/animations/Reveal";
 import { ImageReveal } from "@/components/animations/MaskReveal";
 import { SafeImage } from "@/components/ui/SafeImage";
-import { Button } from "@/components/ui/Button";
+import { LinkButton } from "@/components/ui/LinkButton";
 import type { Project } from "@/lib/types";
 
 export function ProjectCaseStudy({
@@ -198,9 +198,9 @@ export function ProjectCaseStudy({
               ))}
             </div>
             <div className="mt-16">
-              <Button href="/projects" variant="primary">
-                All Projects
-              </Button>
+              <LinkButton href="/portfolio" variant="primary">
+                All Portfolio
+              </LinkButton>
             </div>
           </div>
         </section>

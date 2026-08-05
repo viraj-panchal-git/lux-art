@@ -12,8 +12,9 @@ interface FadeInProps {
 export function FadeIn({ children, delay = 0, className }: FadeInProps) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 16 }}
-      animate={{ opacity: 1, y: 0 }}
+      initial={{ opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-80px" }}
       transition={{
         duration: ANIMATION_DURATION,
         delay: Math.min(delay, ANIMATION_MAX_DELAY),

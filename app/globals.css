@@ -1,21 +1,23 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-background: #0d0d0d;
-  --color-layer: #1a1a1a;
-  --color-portfolio: #161616;
-  --color-section: #1e1e1e;
-  --color-charcoal: #1e1e1e;
-  --color-surface: #262626;
-  --color-border: #3a3a3a;
-  --color-foreground: #ffffff;
-  --color-warm: #ffffff;
-  --color-ivory: #ffffff;
-  --color-secondary: #d4d4d4;
-  --color-stone: #d4d4d4;
-  --color-muted: #9a9a9a;
-  --color-champagne: #c7b08a;
-  --color-gold: #c7b08a;
+  --color-background: #f7f5f2;
+  --color-layer: #f0ebe4;
+  --color-portfolio: #ebe6df;
+  --color-section: #f7f5f2;
+  --color-charcoal: #2c2a26;
+  --color-surface: #ffffff;
+  --color-border: #ddd6cb;
+  --color-foreground: #141312;
+  --color-ink: #141312;
+  --color-warm: #f7f5f2;
+  --color-ivory: #faf8f5;
+  --color-secondary: #2c2a26;
+  --color-stone: #c8c2b8;
+  --color-muted: #7a7368;
+  --color-champagne: #a68b5b;
+  --color-brass: #a68b5b;
+  --color-gold: #a68b5b;
 
   --font-serif: var(--font-cormorant);
   --font-sans: var(--font-instrument);
@@ -42,7 +44,7 @@ html {
 body {
   background-color: var(--color-background);
   color: var(--color-foreground);
-  font-family: var(--font-sans), Georgia, serif;
+  font-family: var(--font-sans), system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
@@ -54,7 +56,7 @@ body.has-custom-cursor * {
 }
 
 ::selection {
-  background-color: rgba(199, 176, 138, 0.22);
+  background-color: rgba(166, 139, 91, 0.22);
   color: var(--color-foreground);
 }
 
@@ -85,25 +87,25 @@ body.has-custom-cursor * {
 .luxury-divider-accent {
   height: 1px;
   background: var(--color-champagne);
-  opacity: 0.45;
+  opacity: 0.55;
 }
 
 .section-pad {
-  padding-top: 4.5rem;
-  padding-bottom: 4.5rem;
+  padding-top: 5rem;
+  padding-bottom: 5rem;
 }
 
 @media (min-width: 768px) {
   .section-pad {
-    padding-top: 5.5rem;
-    padding-bottom: 5.5rem;
+    padding-top: 6.5rem;
+    padding-bottom: 6.5rem;
   }
 }
 
 @media (min-width: 1024px) {
   .section-pad {
-    padding-top: 6.5rem;
-    padding-bottom: 6.5rem;
+    padding-top: 8rem;
+    padding-bottom: 8rem;
   }
 }
 
@@ -114,15 +116,15 @@ body.has-custom-cursor * {
 
 @media (min-width: 768px) {
   .page-gutter {
-    padding-left: 2rem;
-    padding-right: 2rem;
+    padding-left: 2.5rem;
+    padding-right: 2.5rem;
   }
 }
 
 @media (min-width: 1024px) {
   .page-gutter {
-    padding-left: 3rem;
-    padding-right: 3rem;
+    padding-left: 3.5rem;
+    padding-right: 3.5rem;
   }
 }
 
@@ -165,18 +167,6 @@ body.has-custom-cursor * {
 .luxury-select-dropdown {
   scrollbar-width: thin;
   scrollbar-color: var(--color-border) transparent;
-}
-
-.luxury-select-dropdown::-webkit-scrollbar {
-  width: 3px;
-}
-
-.luxury-select-dropdown::-webkit-scrollbar-thumb {
-  background: var(--color-border);
-}
-
-.luxury-select-dropdown::-webkit-scrollbar-track {
-  background: transparent;
 }
 
 .hide-scrollbar {
@@ -222,4 +212,11 @@ html[data-hide-dev-ui] .devtools-indicator {
   .whatsapp-pulse {
     animation: none;
   }
+}
+
+/* Admin / portal surfaces */
+.portal-shell {
+  background: var(--color-background);
+  color: var(--color-foreground);
+  min-height: 100vh;
 }

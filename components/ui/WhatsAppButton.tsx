@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { WHATSAPP } from "@/lib/constants";
 
 function WhatsAppIcon() {
@@ -19,23 +20,30 @@ function WhatsAppIcon() {
 }
 
 export function WhatsAppButton() {
+  const pathname = usePathname();
   const [visible, setVisible] = useState(false);
+  const isPortal =
+    pathname.startsWith("/admin") ||
+    pathname.startsWith("/dashboard") ||
+    pathname.startsWith("/login");
 
   useEffect(() => {
+    if (isPortal) return;
     const timer = window.setTimeout(() => setVisible(true), 3000);
     return () => window.clearTimeout(timer);
-  }, []);
+  }, [isPortal]);
 
-  if (!visible) return null;
+  if (isPortal || !visible) return null;
 
   return (
     <a
-      href={`https://wa.me/${WHATSAPP.phone}`}
+      href={`https://wa.me/${WHATSAPP.phone}?text=${encodeURIComponent(
+        "Hello LuxLayer Interiors — I would like to book a consultation.",
+      )}`}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Chat with Lux Layer on WhatsApp"
-      className="whatsapp-pulse fixed bottom-6 right-6 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] transition-opacity duration-500 hover:opacity-90 md:bottom-8 md:right-8"
-      style={{ animation: "whatsapp-pulse 2.5s ease-in-out infinite" }}
+      aria-label="Chat on WhatsApp"
+      className="whatsapp-pulse fixed right-5 bottom-5 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] shadow-lg transition-transform duration-500 hover:scale-105 md:right-8 md:bottom-8"
     >
       <WhatsAppIcon />
     </a>
