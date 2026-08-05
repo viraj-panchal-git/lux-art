@@ -35,15 +35,18 @@ export async function sendLeadEmails(data: EnquiryInput) {
     <p>With regards,<br/>LuxLayer Interiors<br/>Ahmedabad · PAN India</p>
   `;
 
+  const from =
+    process.env.EMAIL_FROM || "LuxLayer Interiors <onboarding@resend.dev>";
+
   await Promise.all([
     resend.emails.send({
-      from: "LuxLayer Interiors <onboarding@resend.dev>",
+      from,
       to: CONTACT_EMAIL,
       subject: `New enquiry — ${data.fullName} (${data.city})`,
       html: adminHtml,
     }),
     resend.emails.send({
-      from: "LuxLayer Interiors <onboarding@resend.dev>",
+      from,
       to: data.email,
       subject: "We received your LuxLayer consultation request",
       html: customerHtml,

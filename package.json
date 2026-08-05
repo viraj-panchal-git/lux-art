@@ -2,11 +2,15 @@
   "name": "luxlayer-interiors",
   "version": "1.0.0",
   "private": true,
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "prisma generate && next build",
     "start": "next start",
     "lint": "next lint",
+    "db:up": "docker compose up -d",
     "db:push": "prisma db push",
     "db:seed": "tsx prisma/seed.ts",
     "db:setup": "prisma db push && tsx prisma/seed.ts",
@@ -35,11 +39,13 @@
     "lucide-react": "^1.28.0",
     "next": "^16.2.9",
     "next-auth": "^5.0.0-beta.32",
+    "prisma": "^5.22.0",
     "react": "^19.2.7",
     "react-dom": "^19.2.7",
     "react-hook-form": "^7.84.0",
     "resend": "^6.18.1",
     "tailwind-merge": "^3.6.0",
+    "tsx": "^4.23.7",
     "zod": "^3.25.76"
   },
   "devDependencies": {
@@ -49,9 +55,7 @@
     "@types/react": "^19.1.8",
     "@types/react-dom": "^19.1.6",
     "postcss": "^8.5.6",
-    "prisma": "^5.22.0",
     "tailwindcss": "^4.1.11",
-    "tsx": "^4.23.7",
     "typescript": "^5.8.3"
   }
 }
