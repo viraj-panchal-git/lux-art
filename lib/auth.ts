@@ -25,15 +25,25 @@ declare module "@auth/core/jwt" {
   }
 }
 
+function getAuthSecret() {
+  // Bracket access avoids some bundlers inlining empty secrets at build time.
+  return (
+    process.env["AUTH_SECRET"] ||
+    process.env["NEXTAUTH_SECRET"] ||
+    undefined
+  );
+}
+
 export const { handlers, auth, signIn, signOut } = NextAuth({
   trustHost: true,
-  secret: process.env.AUTH_SECRET || process.env.NEXTAUTH_SECRET,
+  secret: getAuthSecret(),
   session: { strategy: "jwt" },
   pages: {
     signIn: "/login",
   },
   providers: [
     Credentials({
+      id: "credentials",
       name: "credentials",
       credentials: {
         email: { label: "Email", type: "email" },
