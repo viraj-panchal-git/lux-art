@@ -35,6 +35,7 @@ export const NAV_LINKS = [
 
 export const FOOTER_LINKS = {
   explore: [
+    { label: "3D Space Planner", href: "/planner" },
     { label: "Portfolio", href: "/portfolio" },
     { label: "Residential", href: "/services#residential" },
     { label: "Commercial", href: "/services#commercial" },

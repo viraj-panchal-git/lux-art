@@ -26,14 +26,15 @@ export function WhatsAppButton() {
     pathname.startsWith("/admin") ||
     pathname.startsWith("/dashboard") ||
     pathname.startsWith("/login");
+  const isPlanner = pathname.startsWith("/planner");
 
   useEffect(() => {
-    if (isPortal) return;
+    if (isPortal || isPlanner) return;
     const timer = window.setTimeout(() => setVisible(true), 3000);
     return () => window.clearTimeout(timer);
-  }, [isPortal]);
+  }, [isPortal, isPlanner]);
 
-  if (isPortal || !visible) return null;
+  if (isPortal || isPlanner || !visible) return null;
 
   return (
     <a

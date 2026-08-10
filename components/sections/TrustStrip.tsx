@@ -6,7 +6,7 @@ import { TRUST_BADGES } from "@/lib/constants";
 export function TrustStrip() {
   return (
     <section className="border-b border-border bg-surface">
-      <div className="page-gutter mx-auto max-w-[1600px] py-10 md:py-12">
+      <div className="page-gutter mx-auto max-w-[1600px] py-7 md:py-9">
         <FadeIn>
           <ul className="grid grid-cols-2 gap-8 md:grid-cols-3 lg:grid-cols-6 lg:gap-6">
             {TRUST_BADGES.map((badge) => (

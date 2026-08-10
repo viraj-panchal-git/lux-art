@@ -4,7 +4,7 @@ import { FadeIn } from "@/components/animations/FadeIn";
 
 export function GoogleReviews() {
   return (
-    <section className="bg-background py-14 md:py-20">
+    <section className="bg-background py-10 md:py-14">
       <FadeIn className="page-gutter mx-auto max-w-[1600px]">
         <div className="grid items-center gap-8 border-y border-border py-10 md:grid-cols-[auto_1fr] md:gap-14">
           <div><p className="luxury-heading text-6xl text-foreground">4.9</p><p className="mt-2 text-champagne">★★★★★</p></div>

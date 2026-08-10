@@ -1,5 +1,6 @@
 import { Hero } from "@/components/sections/Hero";
 import { TrustStrip } from "@/components/sections/TrustStrip";
+import { SpacePlannerFeature } from "@/components/sections/SpacePlannerFeature";
 import { BrandStory } from "@/components/sections/BrandStory";
 import { Stats } from "@/components/sections/Stats";
 import { Services } from "@/components/sections/Services";
@@ -45,6 +46,7 @@ export default async function HomePage() {
       />
       <Hero />
       <TrustStrip />
+      <SpacePlannerFeature />
       <BrandStory />
       <Stats />
       <Services services={services} />

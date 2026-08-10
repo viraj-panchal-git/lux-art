@@ -13,11 +13,11 @@ import {
 export function Footer() {
   return (
     <footer className="border-t border-border bg-charcoal text-ivory">
-      <div className="page-gutter mx-auto w-full max-w-[1600px] py-16 md:py-20">
-        <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+      <div className="page-gutter w-full py-12 md:py-16">
+        <div className="grid w-full gap-12 lg:grid-cols-[1.6fr_1fr_1fr_1.2fr] lg:gap-16 xl:gap-24">
           <div>
             <BrandLogo size="footer" light className="text-ivory" />
-            <p className="luxury-body mt-6 max-w-sm text-sm text-stone">
+            <p className="luxury-body mt-6 max-w-md text-sm text-stone">
               Luxury turnkey interior design & execution — from Ahmedabad to every
               corner of India.
             </p>

@@ -25,6 +25,42 @@
 
 html {
   scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--color-champagne) 45%, var(--color-border))
+    transparent;
+}
+
+/* Site-wide custom scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--color-champagne) 40%, var(--color-muted))
+    transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--color-champagne) 35%, var(--color-stone));
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--color-champagne) 55%, var(--color-muted));
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+*::-webkit-scrollbar-corner {
+  background: transparent;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -91,21 +127,21 @@ body.has-custom-cursor * {
 }
 
 .section-pad {
-  padding-top: 5rem;
-  padding-bottom: 5rem;
+  padding-top: 3.5rem;
+  padding-bottom: 3.5rem;
 }
 
 @media (min-width: 768px) {
   .section-pad {
-    padding-top: 6.5rem;
-    padding-bottom: 6.5rem;
+    padding-top: 4.5rem;
+    padding-bottom: 4.5rem;
   }
 }
 
 @media (min-width: 1024px) {
   .section-pad {
-    padding-top: 8rem;
-    padding-bottom: 8rem;
+    padding-top: 5.5rem;
+    padding-bottom: 5.5rem;
   }
 }
 
@@ -166,7 +202,8 @@ body.has-custom-cursor * {
 
 .luxury-select-dropdown {
   scrollbar-width: thin;
-  scrollbar-color: var(--color-border) transparent;
+  scrollbar-color: color-mix(in srgb, var(--color-champagne) 40%, var(--color-muted))
+    transparent;
 }
 
 .hide-scrollbar {
@@ -176,6 +213,32 @@ body.has-custom-cursor * {
 
 .hide-scrollbar::-webkit-scrollbar {
   display: none;
+}
+
+/* Dark panels (planner library, etc.) */
+.planner-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(201, 169, 110, 0.4) rgba(255, 255, 255, 0.04);
+}
+
+.planner-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.planner-scrollbar::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 999px;
+  margin: 4px 0;
+}
+
+.planner-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(201, 169, 110, 0.35);
+  border-radius: 999px;
+}
+
+.planner-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(201, 169, 110, 0.55);
 }
 
 html[data-hide-dev-ui] nextjs-portal,

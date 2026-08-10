@@ -51,8 +51,8 @@ export function Hero() {
           transition={{ duration: 0.9, delay: 0.7, ease: [0.16, 1, 0.3, 1] }}
           className="luxury-body mt-6 max-w-xl text-base text-stone md:text-lg"
         >
-          Luxury turnkey design & execution from Ahmedabad — delivered with quiet
-          precision across India.
+          Start in our 3D Space Planner — then LuxLayer executes with quiet
+          precision from Ahmedabad across India.
         </motion.p>
         <motion.div
           initial={{ opacity: 0, y: 16 }}
@@ -61,18 +61,18 @@ export function Hero() {
           className="mt-10 flex flex-wrap gap-4"
         >
           <LinkButton
-            href="/contact"
+            href="/planner"
             variant="brass"
             className="border-champagne bg-champagne text-charcoal hover:bg-ivory"
           >
-            Book Free Consultation
+            Design in 3D Planner
           </LinkButton>
           <LinkButton
-            href="/portfolio"
+            href="/contact"
             variant="secondary"
             className="border-ivory/40 text-ivory hover:border-champagne hover:text-champagne"
           >
-            Explore Projects
+            Book Free Consultation
           </LinkButton>
         </motion.div>
       </div>
