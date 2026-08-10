@@ -1,19 +1,27 @@
 "use client";
 
-import { useRef } from 'react';
-import { useFrame } from '@react-three/fiber';
-import { Line } from '@react-three/drei';
-import * as THREE from 'three';
-import { usePlannerStore } from './store';
+import { useRef } from "react";
+import { useFrame } from "@react-three/fiber";
+import { Line } from "@react-three/drei";
+import * as THREE from "three";
+import { usePlannerStore } from "./store";
+
+type DashedLineMaterial = {
+  dashOffset?: number;
+};
 
 export function EgressPaths() {
   const isFireSafetyOn = usePlannerStore((state) => state.isFireSafetyOn);
-  const lineRef = useRef<THREE.Line>(null);
+  // drei <Line> is Line2, not THREE.Line
+  const lineRef = useRef<{ material?: DashedLineMaterial | DashedLineMaterial[] }>(
+    null
+  );
 
   useFrame((_state, delta) => {
     const material = lineRef.current?.material;
-    if (material && !Array.isArray(material) && 'dashOffset' in material) {
-      (material as THREE.LineDashedMaterial).dashOffset -= delta * 2;
+    if (!material || Array.isArray(material)) return;
+    if (typeof material.dashOffset === "number") {
+      material.dashOffset -= delta * 2;
     }
   });
 
@@ -29,7 +37,7 @@ export function EgressPaths() {
   return (
     <>
       <Line
-        ref={lineRef}
+        ref={lineRef as never}
         points={points}
         color="#ff4444"
         lineWidth={4}

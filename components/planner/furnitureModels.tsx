@@ -28,12 +28,17 @@ function Glow() {
   );
 }
 
-function Leg(
-  pos: [number, number, number],
+function Leg({
+  pos,
   h = 0.4,
   r = 0.025,
-  kind: "metal" | "wood" = "metal"
-) {
+  kind = "metal",
+}: {
+  pos: [number, number, number];
+  h?: number;
+  r?: number;
+  kind?: "metal" | "wood";
+}) {
   return (
     <mesh position={pos} castShadow>
       <cylinderGeometry args={[r, r * 0.9, h, 10]} />
