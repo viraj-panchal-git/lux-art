@@ -1,0 +1,41 @@
+name: Deploy LuxLayer
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: luxlayer-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Install dependencies and Netlify CLI
+        run: |
+          npm ci --no-audit --no-fund
+          npm install --prefix "$RUNNER_TEMP/netlify" netlify-cli@27.33.0 --no-audit --no-fund
+      - name: Build and publish to Netlify
+        env:
+          NETLIFY_SITE_ID: af7c9236-c8f9-441b-a00b-82fc60282480
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+        run: |
+          test -n "$NETLIFY_AUTH_TOKEN" || { echo "::error::Missing NETLIFY_AUTH_TOKEN"; exit 1; }
+          "$RUNNER_TEMP/netlify/node_modules/.bin/netlify" deploy --prod --context production --message "main@$GITHUB_SHA"
+      - name: Verify live homepage
+        run: |
+          curl --fail --silent --show-error --location --retry 3 https://luxlayerinteriors.com/ -o "$RUNNER_TEMP/home.html"
+          grep -q 'LuxLayer Interiors' "$RUNNER_TEMP/home.html"
