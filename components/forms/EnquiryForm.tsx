@@ -64,11 +64,15 @@ export function EnquiryForm({ defaults, compact }: EnquiryFormProps) {
   const onSubmit = handleSubmit((data) => {
     setError(null);
     startTransition(async () => {
-      // Persist lead when possible, then always open WhatsApp
       try {
-        await submitEnquiry(data);
+        const result = await submitEnquiry(data);
+        if (!result.ok) {
+          setError(result.message);
+          return;
+        }
       } catch {
-        // Do not block WhatsApp if the server action fails
+        setError("We couldn't confirm your enquiry. Please contact us by phone or WhatsApp.");
+        return;
       }
       openWhatsApp(data);
     });
@@ -193,11 +197,11 @@ export function EnquiryForm({ defaults, compact }: EnquiryFormProps) {
         />
       </div>
 
-      {error && <p className="text-sm text-red-700">{error}</p>}
+      {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
 
       <div className="pt-2">
         <Button type="submit" disabled={pending}>
-          {pending ? "Opening WhatsApp…" : "Book Free Consultation"}
+          {pending ? "Saving enquiry…" : "Book Free Consultation"}
         </Button>
       </div>
     </form>

@@ -11,7 +11,7 @@ function getResend() {
 export async function sendLeadEmails(data: EnquiryInput) {
   const resend = getResend();
   if (!resend) {
-    console.info("[email] RESEND_API_KEY not set — skipping email send", data.email);
+    console.info("[email] RESEND_API_KEY not set — skipping email send");
     return { sent: false as const };
   }
 
