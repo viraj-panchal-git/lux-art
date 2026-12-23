@@ -35,7 +35,10 @@ jobs:
         run: |
           test -n "$NETLIFY_AUTH_TOKEN" || { echo "::error::Missing NETLIFY_AUTH_TOKEN"; exit 1; }
           "$RUNNER_TEMP/netlify/node_modules/.bin/netlify" deploy --prod --context production --message "main@$GITHUB_SHA"
-      - name: Verify live homepage
+      - name: Verify production pages
         run: |
-          curl --fail --silent --show-error --location --retry 3 https://luxlayerinteriors.com/ -o "$RUNNER_TEMP/home.html"
-          grep -q 'LuxLayer Interiors' "$RUNNER_TEMP/home.html"
+          for path in / /login /contact /about; do
+            echo "Checking $path"
+            curl --fail --silent --show-error --location --max-time 30 --retry 3 "https://luxlayerinteriors.com$path" -o "$RUNNER_TEMP/page.html"
+            grep -q 'LuxLayer Interiors' "$RUNNER_TEMP/page.html"
+          done
